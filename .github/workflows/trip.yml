@@ -1,0 +1,38 @@
+trip:
+  name: "Weekend Getaway"
+  destination: "Udaipur, Rajasthan"
+  dates:
+    start: "2026-12-26"
+    end: "2026-12-29"
+  travelers: 2
+  currency: "INR"
+  budget:
+    total: 25000
+    categories:
+      stay: 10000
+      transport: 6000
+      food: 5000
+      activities: 4000
+
+stays:
+  - name: "Lakeview Heritage Hotel"
+    check_in: "2026-12-26"
+    check_out: "2026-12-29"
+    confirmed: true
+
+itinerary:
+  - day: 1
+    date: "2026-12-26"
+    stops:
+      - time: "14:00"
+        place: "City Palace"
+        notes: "Book tickets online"
+      - time: "18:30"
+        place: "Lake Pichola Boat Ride"
+  - day: 2
+    date: "2026-12-27"
+    stops:
+      - time: "10:00"
+        place: "Saheliyon ki Bari"
+      - time: "16:00"
+        place: "Fateh Sagar Lake"
