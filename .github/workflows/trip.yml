@@ -1,12 +1,25 @@
-name: Trip workflow
+name: TripTales CI
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
 jobs:
-  run-trip-check:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Read trip data
-        run: cat data/trip.yml
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: List project files
+        run: ls -la
+
+      - name: Check required files
+        run: |
+          test -f README.md || { echo "README.md is missing"; exit 1; }
+          test -f index.html || { echo "index.html is missing"; exit 1; }
+
+      - name: Build message
+        run: echo "TripTales build passed"
